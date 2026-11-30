@@ -1,0 +1,42 @@
+<section class="panel form-panel">
+  <h1>{{ titulo() }}</h1>
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  @if (cargando()) { <p role="status">Cargando…</p> } @else if (!listo()) { <button class="btn btn-light" type="button" (click)="cargar()">Reintentar</button> <a class="btn btn-light" routerLink="/platos">Volver</a> } @else {
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="form-grid">
+<div class="campo">
+  <label for="codigo">Código</label>
+  <input id="codigo" formControlName="codigo" [class.is-invalid]="!!campo('codigo')" [attr.aria-invalid]="!!campo('codigo')" [attr.aria-describedby]="campo('codigo') ? 'error-codigo' : null" maxlength="20">
+  @if (campo('codigo')) { <span class="error-campo" id="error-codigo">{{ campo('codigo') }}</span> }
+</div>
+<div class="campo">
+  <label for="nombre">Nombre</label>
+  <input id="nombre" formControlName="nombre" [class.is-invalid]="!!campo('nombre')" [attr.aria-invalid]="!!campo('nombre')" [attr.aria-describedby]="campo('nombre') ? 'error-nombre' : null" maxlength="100">
+  @if (campo('nombre')) { <span class="error-campo" id="error-nombre">{{ campo('nombre') }}</span> }
+</div>
+<div class="campo ancho">
+  <label for="descripcion">Descripción</label>
+  <textarea id="descripcion" formControlName="descripcion" [class.is-invalid]="!!campo('descripcion')" [attr.aria-invalid]="!!campo('descripcion')" [attr.aria-describedby]="campo('descripcion') ? 'error-descripcion' : null" maxlength="300" rows="3"></textarea>
+  @if (campo('descripcion')) { <span class="error-campo" id="error-descripcion">{{ campo('descripcion') }}</span> }
+</div>
+<div class="campo">
+  <label for="piezas">Piezas</label>
+  <input id="piezas" formControlName="piezas" [class.is-invalid]="!!campo('piezas')" [attr.aria-invalid]="!!campo('piezas')" [attr.aria-describedby]="campo('piezas') ? 'error-piezas' : null" type="number" min="1" max="50" step="1">
+  @if (campo('piezas')) { <span class="error-campo" id="error-piezas">{{ campo('piezas') }}</span> }
+</div>
+<div class="campo">
+  <label for="precio">Precio (S/)</label>
+  <input id="precio" formControlName="precio" [class.is-invalid]="!!campo('precio')" [attr.aria-invalid]="!!campo('precio')" [attr.aria-describedby]="campo('precio') ? 'error-precio' : null" type="number" min="0.10" step="0.01">
+  @if (campo('precio')) { <span class="error-campo" id="error-precio">{{ campo('precio') }}</span> }
+</div>
+<div class="campo">
+  <label for="categoria">Categoría</label>
+  <input id="categoria" formControlName="categoria" [class.is-invalid]="!!campo('categoria')" [attr.aria-invalid]="!!campo('categoria')" [attr.aria-describedby]="campo('categoria') ? 'error-categoria' : null" maxlength="60">
+  @if (campo('categoria')) { <span class="error-campo" id="error-categoria">{{ campo('categoria') }}</span> }
+</div>
+        <div class="campo ancho"><label><input type="checkbox" formControlName="disponible"> Disponible</label></div>
+      </div>
+      <div class="acciones form-actions"><button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Guardando…' : 'Guardar' }}</button><a class="btn btn-light" routerLink="/platos">Cancelar</a></div>
+    </form>
+  }
+</section>

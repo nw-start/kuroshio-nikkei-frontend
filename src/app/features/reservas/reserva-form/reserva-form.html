@@ -1,0 +1,73 @@
+<section class="panel form-panel">
+  <h1>{{ titulo() }}</h1>
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  @if (cargando()) { <p role="status">Cargando datos y catálogos…</p> } @else if (!listo()) {
+    <button class="btn btn-light" type="button" (click)="cargar()">Reintentar</button> <a class="btn btn-light" routerLink="/reservas">Volver</a>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <fieldset><legend>Datos del cliente</legend><div class="form-grid">
+<div class="campo ancho">
+  <label for="clienteNombre">Nombre completo</label>
+  <input id="clienteNombre" formControlName="clienteNombre" [class.is-invalid]="!!campo('clienteNombre')" [attr.aria-invalid]="!!campo('clienteNombre')" [attr.aria-describedby]="campo('clienteNombre') ? 'error-clienteNombre' : null" maxlength="120">
+  @if (campo('clienteNombre')) { <span class="error-campo" id="error-clienteNombre">{{ campo('clienteNombre') }}</span> }
+</div>
+<div class="campo">
+  <label for="clienteTelefono">Teléfono</label>
+  <input id="clienteTelefono" formControlName="clienteTelefono" [class.is-invalid]="!!campo('clienteTelefono')" [attr.aria-invalid]="!!campo('clienteTelefono')" [attr.aria-describedby]="campo('clienteTelefono') ? 'error-clienteTelefono' : null" type="tel" maxlength="20">
+  @if (campo('clienteTelefono')) { <span class="error-campo" id="error-clienteTelefono">{{ campo('clienteTelefono') }}</span> }
+</div>
+<div class="campo">
+  <label for="clienteEmail">Correo electrónico</label>
+  <input id="clienteEmail" formControlName="clienteEmail" [class.is-invalid]="!!campo('clienteEmail')" [attr.aria-invalid]="!!campo('clienteEmail')" [attr.aria-describedby]="campo('clienteEmail') ? 'error-clienteEmail' : null" type="email">
+  @if (campo('clienteEmail')) { <span class="error-campo" id="error-clienteEmail">{{ campo('clienteEmail') }}</span> }
+</div>
+      </div></fieldset>
+      <fieldset><legend>Datos de la reserva</legend><div class="form-grid">
+<div class="campo">
+  <label for="fechaReserva">Fecha</label>
+  <input id="fechaReserva" formControlName="fechaReserva" [class.is-invalid]="!!campo('fechaReserva')" [attr.aria-invalid]="!!campo('fechaReserva')" [attr.aria-describedby]="campo('fechaReserva') ? 'error-fechaReserva' : null" type="date">
+  @if (campo('fechaReserva')) { <span class="error-campo" id="error-fechaReserva">{{ campo('fechaReserva') }}</span> }
+</div>
+<div class="campo">
+  <label for="horarioId">Horario</label>
+  <select id="horarioId" formControlName="horarioId" [class.is-invalid]="!!campo('horarioId')" [attr.aria-invalid]="!!campo('horarioId')" [attr.aria-describedby]="campo('horarioId') ? 'error-horarioId' : null" ><option [ngValue]="null">Seleccione</option>@for (h of horarios(); track h.id) { <option [ngValue]="h.id">{{ h.turno }} · {{ h.horaInicio.slice(0, 5) }} – {{ h.horaFin.slice(0, 5) }}{{ h.activo ? "" : " (inactivo)" }}</option> }</select>
+  @if (campo('horarioId')) { <span class="error-campo" id="error-horarioId">{{ campo('horarioId') }}</span> }
+</div>
+<div class="campo">
+  <label for="mesaId">Mesa</label>
+  <select id="mesaId" formControlName="mesaId" [class.is-invalid]="!!campo('mesaId')" [attr.aria-invalid]="!!campo('mesaId')" [attr.aria-describedby]="campo('mesaId') ? 'error-mesaId' : null" ><option [ngValue]="null">Seleccione</option>@for (m of mesas(); track m.id) { <option [ngValue]="m.id">{{ m.codigo }} · {{ m.ambiente }} ({{ m.capacidad }} personas){{ m.disponible ? "" : " (deshabilitada)" }}</option> }</select>
+  @if (campo('mesaId')) { <span class="error-campo" id="error-mesaId">{{ campo('mesaId') }}</span> }
+</div>
+<div class="campo">
+  <label for="numeroPersonas">Número de personas</label>
+  <input id="numeroPersonas" formControlName="numeroPersonas" [class.is-invalid]="!!campo('numeroPersonas')" [attr.aria-invalid]="!!campo('numeroPersonas')" [attr.aria-describedby]="campo('numeroPersonas') ? 'error-numeroPersonas' : null" type="number" min="1" max="20" step="1">
+  @if (campo('numeroPersonas')) { <span class="error-campo" id="error-numeroPersonas">{{ campo('numeroPersonas') }}</span> }
+</div>
+<div class="campo">
+  <label for="experienciaNikkei">Experiencia Nikkei</label>
+  <input id="experienciaNikkei" formControlName="experienciaNikkei" [class.is-invalid]="!!campo('experienciaNikkei')" [attr.aria-invalid]="!!campo('experienciaNikkei')" [attr.aria-describedby]="campo('experienciaNikkei') ? 'error-experienciaNikkei' : null" maxlength="80">
+  @if (campo('experienciaNikkei')) { <span class="error-campo" id="error-experienciaNikkei">{{ campo('experienciaNikkei') }}</span> }
+</div>
+<div class="campo">
+  <label for="platoId">Plato sugerido (opcional)</label>
+  <select id="platoId" formControlName="platoId" [class.is-invalid]="!!campo('platoId')" [attr.aria-invalid]="!!campo('platoId')" [attr.aria-describedby]="campo('platoId') ? 'error-platoId' : null" ><option [ngValue]="null">Sin plato sugerido</option>@for (p of platos(); track p.id) { <option [ngValue]="p.id">{{ p.nombre }}{{ p.disponible ? "" : " (no disponible)" }}</option> }</select>
+  @if (campo('platoId')) { <span class="error-campo" id="error-platoId">{{ campo('platoId') }}</span> }
+</div>
+<div class="campo">
+  <label for="estado">Estado</label>
+  <select id="estado" formControlName="estado" [class.is-invalid]="!!campo('estado')" [attr.aria-invalid]="!!campo('estado')" [attr.aria-describedby]="campo('estado') ? 'error-estado' : null" >@for (e of estados; track e) { <option [ngValue]="e">{{ e }}</option> }</select>
+  @if (campo('estado')) { <span class="error-campo" id="error-estado">{{ campo('estado') }}</span> }
+</div>
+<div class="campo ancho">
+  <label for="notasEspeciales">Notas especiales (opcional)</label>
+  <textarea id="notasEspeciales" formControlName="notasEspeciales" [class.is-invalid]="!!campo('notasEspeciales')" [attr.aria-invalid]="!!campo('notasEspeciales')" [attr.aria-describedby]="campo('notasEspeciales') ? 'error-notasEspeciales' : null" maxlength="300" rows="3"></textarea>
+  @if (campo('notasEspeciales')) { <span class="error-campo" id="error-notasEspeciales">{{ campo('notasEspeciales') }}</span> }
+</div>
+      </div>
+      @if (capacidadExcedida()) { <p class="alert alert-danger" role="alert">El número de personas supera la capacidad de la mesa elegida.</p> }
+      <p class="muted">El backend confirma la disponibilidad de la mesa para la fecha y horario seleccionados.</p>
+      </fieldset>
+      <div class="acciones form-actions"><button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Guardando…' : 'Guardar' }}</button><a class="btn btn-light" routerLink="/reservas">Cancelar</a></div>
+    </form>
+  }
+</section>

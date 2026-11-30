@@ -1,0 +1,32 @@
+<section class="panel form-panel">
+  <h1>{{ titulo() }}</h1>
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  @if (cargando()) { <p role="status">Cargando…</p> } @else if (!listo()) { <button class="btn btn-light" type="button" (click)="cargar()">Reintentar</button> <a class="btn btn-light" routerLink="/mesas">Volver</a> } @else {
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="form-grid">
+<div class="campo">
+  <label for="codigo">Código</label>
+  <input id="codigo" formControlName="codigo" [class.is-invalid]="!!campo('codigo')" [attr.aria-invalid]="!!campo('codigo')" [attr.aria-describedby]="campo('codigo') ? 'error-codigo' : null" maxlength="25">
+  @if (campo('codigo')) { <span class="error-campo" id="error-codigo">{{ campo('codigo') }}</span> }
+</div>
+<div class="campo">
+  <label for="ambiente">Ambiente Nikkei</label>
+  <input id="ambiente" formControlName="ambiente" [class.is-invalid]="!!campo('ambiente')" [attr.aria-invalid]="!!campo('ambiente')" [attr.aria-describedby]="campo('ambiente') ? 'error-ambiente' : null" maxlength="60">
+  @if (campo('ambiente')) { <span class="error-campo" id="error-ambiente">{{ campo('ambiente') }}</span> }
+</div>
+<div class="campo">
+  <label for="capacidad">Capacidad</label>
+  <input id="capacidad" formControlName="capacidad" [class.is-invalid]="!!campo('capacidad')" [attr.aria-invalid]="!!campo('capacidad')" [attr.aria-describedby]="campo('capacidad') ? 'error-capacidad' : null" type="number" min="1" max="20" step="1">
+  @if (campo('capacidad')) { <span class="error-campo" id="error-capacidad">{{ campo('capacidad') }}</span> }
+</div>
+<div class="campo">
+  <label for="ubicacion">Ubicación</label>
+  <input id="ubicacion" formControlName="ubicacion" [class.is-invalid]="!!campo('ubicacion')" [attr.aria-invalid]="!!campo('ubicacion')" [attr.aria-describedby]="campo('ubicacion') ? 'error-ubicacion' : null" maxlength="120">
+  @if (campo('ubicacion')) { <span class="error-campo" id="error-ubicacion">{{ campo('ubicacion') }}</span> }
+</div>
+        <div class="campo ancho"><label><input type="checkbox" formControlName="disponible"> Disponible</label></div>
+      </div>
+      <div class="acciones form-actions"><button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Guardando…' : 'Guardar' }}</button><a class="btn btn-light" routerLink="/mesas">Cancelar</a></div>
+    </form>
+  }
+</section>

@@ -1,0 +1,25 @@
+<section>
+  <div class="encabezado"><div><h1>Reservas</h1><p class="muted">Consultar y mantener los registros.</p></div><a class="btn btn-primary" routerLink="/reservas/nueva">Nueva reserva</a></div>
+  @if (mensaje()) { <div class="alert alert-success" role="status">{{ mensaje() }}</div> }
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }} <button type="button" class="btn btn-light" (click)="listar()" [disabled]="cargando() || eliminando()">Recargar</button></div> }
+  @if (seleccionado(); as r) {
+    <div class="alert alert-info" role="alert"><strong>¿Eliminar {{ r.codigoReserva }}?</strong><p>Esta operación solicita la eliminación del registro.</p><div class="acciones"><button type="button" class="btn btn-danger" (click)="eliminar()" [disabled]="eliminando()">{{ eliminando() ? 'Eliminando…' : 'Confirmar eliminación' }}</button><button type="button" class="btn btn-light" (click)="seleccionado.set(null)" [disabled]="eliminando()">Cancelar</button></div></div>
+  }
+  <div class="panel">
+    <form class="filtro" (ngSubmit)="listar()">
+    <div class="campo"><label for="q">Buscar reserva</label><input id="q" name="q" [(ngModel)]="q" placeholder="Código, cliente o mesa"></div>
+    <div class="campo"><label for="estado">Estado</label><select id="estado" name="estado" [(ngModel)]="estado"><option value="">Todos</option>@for (e of estados; track e) { <option [ngValue]="e">{{ e }}</option> }</select></div>
+    <button class="btn btn-light" type="submit" [disabled]="cargando() || eliminando()">Buscar</button>
+  </form>
+    @if (cargando()) { <p role="status">Cargando registros…</p> } @else {
+      <div class="table-wrap"><table aria-label="Listado de reservas">
+        <thead><tr><th scope="col">Código</th><th scope="col">Cliente</th><th scope="col">Fecha</th><th scope="col">Horario</th><th scope="col">Mesa</th><th scope="col">Personas</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+        <tbody>
+          @for (r of registros(); track r.id) {
+            <tr><td>{{ r.codigoReserva }}</td><td>{{ r.clienteNombre }}</td><td>{{ r.fechaReserva }}</td><td>{{ r.horaReserva.slice(0, 5) + " – " + r.horaFin.slice(0, 5) }}</td><td>{{ r.mesaCodigo }}</td><td>{{ r.numeroPersonas }}</td><td>{{ r.estado }}</td><td><div class="acciones"><a class="btn btn-light" [routerLink]="['/reservas/editar', r.id]">Editar</a><button class="btn btn-danger" type="button" (click)="confirmar(r)" [disabled]="eliminando() || !!seleccionado()">Eliminar</button></div></td></tr>
+          } @empty { <tr><td class="vacio" colspan="8">No hay registros para mostrar.</td></tr> }
+        </tbody>
+      </table></div>
+    }
+  </div>
+</section>

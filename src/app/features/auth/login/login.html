@@ -1,0 +1,23 @@
+<section class="panel login-panel">
+  <h1>Iniciar sesión</h1>
+  <p class="muted">Sistema de reservas del restaurante.</p>
+  @if (vistaPrevia) {
+    <div class="alert alert-info">Solo vista previa local. Correo: demo@nikkei.test · Contraseña: demo123. No son credenciales de Spring.</div>
+  }
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+    <div class="form-grid">
+<div class="campo ancho">
+  <label for="email">Correo electrónico</label>
+  <input id="email" formControlName="email" [class.is-invalid]="!!campo('email')" [attr.aria-invalid]="!!campo('email')" [attr.aria-describedby]="campo('email') ? 'error-email' : null" type="email" autocomplete="username">
+  @if (campo('email')) { <span class="error-campo" id="error-email">{{ campo('email') }}</span> }
+</div>
+<div class="campo ancho">
+  <label for="password">Contraseña</label>
+  <input id="password" formControlName="password" [class.is-invalid]="!!campo('password')" [attr.aria-invalid]="!!campo('password')" [attr.aria-describedby]="campo('password') ? 'error-password' : null" type="password" autocomplete="current-password" maxlength="100">
+  @if (campo('password')) { <span class="error-campo" id="error-password">{{ campo('password') }}</span> }
+</div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Ingresando…' : 'Ingresar' }}</button></div>
+  </form>
+</section>
