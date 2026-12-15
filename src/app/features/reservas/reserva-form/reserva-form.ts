@@ -24,7 +24,7 @@ export class ReservaForm implements OnInit {
   protected readonly form = this.fb.nonNullable.group({
     clienteNombre: ['', [Validators.required, noBlanco, longitudMinimaSinEspacios(3), Validators.maxLength(120)]],
     clienteTelefono: ['', [Validators.required, noBlanco, Validators.pattern(/^[0-9+\-\s]{7,20}$/)]],
-    clienteEmail: ['', [Validators.required, Validators.email, noBlanco]],
+    clienteEmail: ['', [Validators.required, Validators.email, noBlanco, Validators.maxLength(120)]],
     fechaReserva: ['', Validators.required],
     horarioId: [null as number | null, Validators.required],
     numeroPersonas: [null as number | null, [Validators.required, entero, Validators.min(1), Validators.max(20)]],
@@ -45,7 +45,6 @@ export class ReservaForm implements OnInit {
       if (!Number.isSafeInteger(this.id) || this.id <= 0) { this.error.set('Identificador inválido.'); return; }
     }
     this.cargando.set(true);
-    // Al editar, también se cargan las opciones deshabilitadas para conservar la selección.
     forkJoin({
       mesas: this.api.mesas.listar(this.id === null),
       horarios: this.api.horarios.listar(this.id === null),
@@ -81,7 +80,7 @@ export class ReservaForm implements OnInit {
       clienteNombre: v.clienteNombre.trim(), clienteTelefono: v.clienteTelefono, clienteEmail: v.clienteEmail.trim(),
       experienciaNikkei: v.experienciaNikkei.trim(), notasEspeciales: v.notasEspeciales.trim() || null,
       horarioId: v.horarioId!, mesaId: v.mesaId!, numeroPersonas: v.numeroPersonas!,
-      horaReserva: null, // El backend toma la hora del horario seleccionado.
+      horaReserva: null,
     };
     this.enviando.set(true);
     const peticion = this.id === null ? this.api.reservas.crear(datos) : this.api.reservas.actualizar(this.id, datos);

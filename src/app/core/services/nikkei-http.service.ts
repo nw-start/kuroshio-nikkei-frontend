@@ -8,6 +8,7 @@ import {
   EstadoReserva,
   HorarioResponse,
   LoginRequest,
+  RegisterRequest,
   MesaRequest,
   MesaResponse,
   PlatoRequest,
@@ -16,9 +17,7 @@ import {
   ReservaResponse,
 } from '../../models/nikkei';
 
-const API_URL = 'http://localhost:8080/api';
-const TOKEN_KEY = 'kuroshio_token';
-const USER_KEY = 'kuroshio_usuario';
+import { API_URL, TOKEN_KEY, USER_KEY } from '../../api.config';
 
 @Injectable({
   providedIn: 'root',
@@ -28,23 +27,6 @@ export class NikkeiHttpService implements NikkeiApi {
   private readonly router = inject(Router);
 
   private readonly _usuario = signal<AuthResponse | null>(this.cargarUsuarioGuardado());
-
-  constructor() {
-    // Si hay token guardado al recargar la página, validar sesión con /auth/me
-    if (localStorage.getItem(TOKEN_KEY)) {
-      this.http.get<AuthResponse>(`${API_URL}/auth/me`).subscribe({
-        next: (user) => {
-          const token = localStorage.getItem(TOKEN_KEY);
-          const actualizado: AuthResponse = { ...user, token };
-          this._usuario.set(actualizado);
-          localStorage.setItem(USER_KEY, JSON.stringify(actualizado));
-        },
-        error: () => {
-          this.limpiarSesion();
-        },
-      });
-    }
-  }
 
   auth = {
     usuario: this._usuario.asReadonly(),
@@ -59,6 +41,15 @@ export class NikkeiHttpService implements NikkeiApi {
         })
       );
     },
+    perfil: (): Observable<AuthResponse> => this.http.get<AuthResponse>(`${API_URL}/auth/me`).pipe(
+      tap(user => {
+        const actualizado = { ...user, token: localStorage.getItem(TOKEN_KEY) };
+        this._usuario.set(actualizado);
+        localStorage.setItem(USER_KEY, JSON.stringify(actualizado));
+      }),
+    ),
+    registrar: (datos: RegisterRequest): Observable<AuthResponse> =>
+      this.http.post<AuthResponse>(`${API_URL}/auth/register`, datos),
     salir: (): void => {
       this.limpiarSesion();
       this.router.navigate(['/login']);
@@ -133,6 +124,7 @@ export class NikkeiHttpService implements NikkeiApi {
   };
 
   horarios = {
+    obtener: (id: number): Observable<HorarioResponse> => this.http.get<HorarioResponse>(`${API_URL}/horarios/${id}`),
     listar: (soloActivos?: boolean): Observable<HorarioResponse[]> => {
       let params = new HttpParams();
       if (soloActivos !== undefined) {
@@ -145,7 +137,7 @@ export class NikkeiHttpService implements NikkeiApi {
   private cargarUsuarioGuardado(): AuthResponse | null {
     try {
       const raw = localStorage.getItem(USER_KEY);
-      return raw ? (JSON.parse(raw) as AuthResponse) : null;
+      return raw && localStorage.getItem(TOKEN_KEY) ? (JSON.parse(raw) as AuthResponse) : null;
     } catch {
       return null;
     }

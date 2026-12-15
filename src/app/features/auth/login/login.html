@@ -1,9 +1,6 @@
 <section class="panel login-panel">
   <h1>Iniciar sesión</h1>
   <p class="muted">Sistema de reservas del restaurante.</p>
-  @if (vistaPrevia) {
-    <div class="alert alert-info">Solo vista previa local. Correo: demo@nikkei.test · Contraseña: demo123. No son credenciales de Spring.</div>
-  }
   @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
   <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
     <div class="form-grid">

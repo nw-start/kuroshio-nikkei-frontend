@@ -1,0 +1,13 @@
+<section class="panel">
+  <h1>Registrar usuario</h1><p class="muted">Disponible únicamente para administradores. Tu sesión se mantiene activa.</p>
+  @if (mensaje()) { <div class="alert alert-info" role="status">{{ mensaje() }}</div> }
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <div class="form-grid">
+      <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" formControlName="nombreCompleto" maxlength="120">@if (campo('nombreCompleto')) { <span class="error-campo">{{ campo('nombreCompleto') }}</span> }</div>
+      <div class="campo"><label for="correo">Correo</label><input id="correo" type="email" formControlName="email" maxlength="120">@if (campo('email')) { <span class="error-campo">{{ campo('email') }}</span> }</div>
+      <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" formControlName="password" autocomplete="new-password" maxlength="72">@if (campo('password')) { <span class="error-campo">{{ campo('password') }}</span> }</div>
+      <div class="campo"><label for="rol">Rol</label><select id="rol" formControlName="rol"><option value="ANFITRION">Anfitrión</option><option value="ADMIN">Administrador</option></select></div>
+    </div><div class="form-actions"><button class="btn btn-primary" [disabled]="enviando()" type="submit">Crear usuario</button></div>
+  </form>
+</section>

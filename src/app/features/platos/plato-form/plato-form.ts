@@ -22,7 +22,7 @@ export class PlatoForm implements OnInit {
     nombre: ['', [Validators.required, noBlanco, Validators.maxLength(100)]],
     descripcion: ['', [Validators.required, noBlanco, Validators.maxLength(300)]],
     piezas: [null as number | null, [Validators.required, entero, Validators.min(1), Validators.max(50)]],
-    precio: [null as number | null, [Validators.required, Validators.min(0.10)]],
+    precio: [null as number | null, [Validators.required, Validators.min(0.10), Validators.max(99999999.99)]],
     categoria: ['', [Validators.required, noBlanco, Validators.maxLength(60)]],
     disponible: [true],
   });
