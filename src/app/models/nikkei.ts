@@ -1,7 +1,7 @@
-// Modelos según los DTO del backend. Las fechas y horas se reciben como texto ISO.
 export type EstadoReserva = 'PENDIENTE' | 'CONFIRMADA' | 'COMPLETADA' | 'CANCELADA';
 export const ESTADOS: readonly EstadoReserva[] = ['PENDIENTE', 'CONFIRMADA', 'COMPLETADA', 'CANCELADA'];
 export interface LoginRequest { email: string; password: string; }
+export interface RegisterRequest { nombreCompleto: string; email: string; password: string; rol: string; }
 export interface AuthResponse { token: string | null; tipo: string | null; id: number; nombreCompleto: string; email: string; rol: string; }
 export interface MesaRequest { codigo: string; ambiente: string; capacidad: number; ubicacion: string; disponible: boolean; }
 export interface MesaResponse extends MesaRequest { id: number; }

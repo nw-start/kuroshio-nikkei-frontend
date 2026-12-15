@@ -1,8 +1,7 @@
 import { InjectionToken, Signal } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AuthResponse, EstadoReserva, HorarioResponse, LoginRequest, MesaRequest, MesaResponse, PlatoRequest, PlatoResponse, ReservaRequest, ReservaResponse } from '../models/nikkei';
+import { AuthResponse, EstadoReserva, HorarioResponse, LoginRequest, RegisterRequest, MesaRequest, MesaResponse, PlatoRequest, PlatoResponse, ReservaRequest, ReservaResponse } from '../models/nikkei';
 
-// Métodos que utilizan las pantallas para consultar y guardar datos.
 export interface CrudApi<P, R> {
   listar(): Observable<R[]>;
   obtener(id: number): Observable<R>;
@@ -14,6 +13,8 @@ export interface NikkeiApi {
   auth: {
     usuario: Signal<AuthResponse | null>;
     login(datos: LoginRequest): Observable<AuthResponse>;
+    perfil(): Observable<AuthResponse>;
+    registrar(datos: RegisterRequest): Observable<AuthResponse>;
     salir(): void;
   };
   reservas: CrudApi<ReservaRequest, ReservaResponse> & {
@@ -21,8 +22,6 @@ export interface NikkeiApi {
   };
   mesas: CrudApi<MesaRequest, MesaResponse> & { listar(soloDisponibles?: boolean): Observable<MesaResponse[]>; };
   platos: CrudApi<PlatoRequest, PlatoResponse> & { listar(soloDisponibles?: boolean): Observable<PlatoResponse[]>; };
-  horarios: { listar(soloActivos?: boolean): Observable<HorarioResponse[]>; };
+  horarios: { listar(soloActivos?: boolean): Observable<HorarioResponse[]>; obtener(id: number): Observable<HorarioResponse>; };
 }
 export const NIKKEI_API = new InjectionToken<NikkeiApi>('NIKKEI_API');
-
-export const VISTA_PREVIA = new InjectionToken<boolean>('VISTA_PREVIA', { factory: () => false });

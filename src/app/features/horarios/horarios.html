@@ -1,0 +1,11 @@
+<section class="panel">
+  <h1>Horarios de atención</h1>
+  <button class="btn btn-light" type="button" [disabled]="cargando()" (click)="cargar()">Actualizar</button>
+  @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+  @if (cargando()) { <p role="status">Cargando…</p> }
+  <div class="table-wrap"><table><thead><tr><th>Código</th><th>Turno</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+  @for (h of horarios(); track h.id) { <tr><td>{{ h.codigo }}</td><td>{{ h.turno }}</td><td>{{ h.activo ? 'Activo' : 'Inactivo' }}</td><td><button class="btn btn-light" type="button" [disabled]="cargando()" (click)="ver(h.id)">Ver detalle</button></td></tr> }
+  @empty { <tr><td colspan="4">No hay horarios.</td></tr> }
+  </tbody></table></div>
+  @if (detalle(); as h) { <h2>{{ h.turno }}</h2><p>{{ h.codigo }} · {{ h.horaInicio }} – {{ h.horaFin }} · {{ h.duracionHoras }} horas</p> }
+</section>
