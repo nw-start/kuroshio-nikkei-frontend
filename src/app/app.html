@@ -1,15 +1,15 @@
 <header class="barra">
   <div class="container barra-interior">
-    <a class="marca" routerLink="/">Kuroshio Nikkei</a>
+    <a class="marca" routerLink="/"><img class="marca-logo" src="images/logo-kuroshio.svg" alt="" width="42" height="42"><span>Kuroshio <small>NIKKEI</small></span></a>
     @if (usuario()) {
       <nav aria-label="Navegación principal">
-        <a routerLink="/reservas" routerLinkActive="activo">Reservas</a>
-        <a routerLink="/mesas" routerLinkActive="activo">Mesas</a>
-        <a routerLink="/platos" routerLinkActive="activo">Platos</a>
-        <a routerLink="/horarios" routerLinkActive="activo">Horarios</a>
-        @if (usuario()?.rol === 'ADMIN') { <a routerLink="/usuarios/nuevo" routerLinkActive="activo">Nuevo usuario</a> }
+        <a routerLink="/reservas" routerLinkActive="activo"><img class="icono" src="icons/reservas.svg" alt="" aria-hidden="true" width="18" height="18"><span>Reservas</span></a>
+        <a routerLink="/mesas" routerLinkActive="activo"><img class="icono" src="icons/mesas.svg" alt="" aria-hidden="true" width="18" height="18"><span>Mesas</span></a>
+        <a routerLink="/platos" routerLinkActive="activo"><img class="icono" src="icons/platos.svg" alt="" aria-hidden="true" width="18" height="18"><span>Platos</span></a>
+        <a routerLink="/horarios" routerLinkActive="activo"><img class="icono" src="icons/horarios.svg" alt="" aria-hidden="true" width="18" height="18"><span>Horarios</span></a>
+        @if (usuario()?.rol === 'ADMIN') { <a routerLink="/usuarios/nuevo" routerLinkActive="activo"><img class="icono" src="icons/usuario.svg" alt="" aria-hidden="true" width="18" height="18"><span>Nuevo usuario</span></a> }
       </nav>
-      <div class="sesion"><span>{{ usuario()?.nombreCompleto }}</span><button class="btn btn-light" type="button" (click)="salir()">Salir</button></div>
+      <div class="sesion"><span>{{ usuario()?.nombreCompleto }}</span><button class="btn btn-light" type="button" (click)="salir()"><img class="icono" src="icons/salir.svg" alt="" aria-hidden="true" width="18" height="18"><span>Salir</span></button></div>
     }
   </div>
 </header>

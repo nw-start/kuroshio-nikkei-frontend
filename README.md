@@ -98,3 +98,14 @@ npm run build
 ```
 
 Los archivos compilados se generan en `dist/nikkei-reservas-web/browser/`.
+
+## Identidad visual
+
+Los recursos visuales son locales y Angular los copia desde `public/` durante la compilación. No requieren CDN ni cambios en el backend.
+
+- `public/images/logo-kuroshio.svg`: logotipo vectorial original (ola y sol).
+- `public/images/login-background.webp`: imagen decorativa de gastronomía Nikkei para el acceso; no representa fotografías reales del restaurante ni productos específicos de la carta.
+- `public/icons/`: iconos SVG originales para navegación y acciones, acompañados de etiquetas de texto.
+- `public/favicon.svg` y `public/favicon.ico`: favicon de la aplicación y alternativa compatible.
+
+El acceso adapta su distribución a pantallas pequeñas. Las fotografías de cada plato no se incorporan: el módulo mantiene su finalidad administrativa y su modelo de datos actual.

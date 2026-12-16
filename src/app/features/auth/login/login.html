@@ -1,5 +1,15 @@
-<section class="panel login-panel">
-  <h1>Iniciar sesión</h1>
+<section class="login-layout" aria-labelledby="login-titulo">
+  <div class="login-visual" aria-hidden="true">
+    <img class="login-foto" src="images/login-background.webp" alt="" width="1000" height="1000">
+    <div class="login-visual-texto">
+      <span class="login-eyebrow">GASTRONOMÍA JAPONESA · PERUANA</span>
+      <p>Kuroshio Nikkei</p>
+      <span>Gestión de reservas y atención.</span>
+    </div>
+  </div>
+  <div class="panel login-panel">
+  <img class="login-logo" src="images/logo-kuroshio.svg" alt="" width="64" height="64">
+  <h1 id="login-titulo">Iniciar sesión</h1>
   <p class="muted">Sistema de reservas del restaurante.</p>
   @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
   <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
@@ -17,4 +27,5 @@
     </div>
     <div class="form-actions"><button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Ingresando…' : 'Ingresar' }}</button></div>
   </form>
+  </div>
 </section>

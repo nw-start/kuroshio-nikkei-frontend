@@ -35,3 +35,44 @@ td .acciones { flex-wrap: nowrap; } .vacio { text-align: center; padding: 24px; 
 fieldset { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; } legend { font-weight: bold; font-size: 18px; margin-bottom: 14px; }
 .form-actions { margin-top: 22px; } .filtro { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 16px 0; } .filtro .campo { flex: 1; min-width: 180px; }
 @media (max-width: 620px) { .form-grid { grid-template-columns: 1fr; } .panel { padding: 16px; } .sesion { margin-left: 0; } }
+
+/* Identidad visual Kuroshio Nikkei: recursos locales y accesibles. */
+:root { color: #22322f; background: #f6f5f1; }
+.barra { background: #173b37; border-bottom: 3px solid #d7a15b; }
+.barra-interior { gap: 14px; }
+.marca { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; font-size: 19px; line-height: 1.05; letter-spacing: .02em; }
+.marca-logo { display: block; border: 1px solid #6a9188; border-radius: 11px; }
+.marca small { display: block; color: #f3d3a5; font-size: 10px; letter-spacing: .28em; margin-top: 4px; }
+nav a, .btn { display: inline-flex; align-items: center; gap: 7px; }
+nav a { font-size: 14px; }
+nav a.activo, nav a:hover { background: #365c55; }
+.icono { display: inline-block; flex: 0 0 18px; width: 18px; height: 18px; }
+nav .icono, .btn-primary .icono { filter: brightness(0) invert(1); }
+.btn-danger .icono { filter: invert(16%) sepia(48%) saturate(2500%) hue-rotate(340deg) brightness(95%); }
+.btn-primary { background: #22635a; }
+.btn-primary:not(:disabled):hover { background: #174b44; }
+.btn-light:not(:disabled):hover { background: #f2f5f2; }
+.btn-danger:not(:disabled):hover { background: #fff0ef; }
+.panel { border-color: #e1dfd6; border-radius: 12px; box-shadow: 0 3px 12px #173b3708; }
+th { background: #edf1ed; }
+.login-layout { display: grid; grid-template-columns: 1.12fr 1fr; max-width: 960px; min-height: 510px; margin: 36px auto; border: 1px solid #e1dfd6; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 14px 45px #173b3717; }
+.login-visual { position: relative; min-height: 100%; isolation: isolate; display: flex; align-items: flex-end; background: #173b37; color: #fff; }
+.login-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+.login-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,25,22,.94) 100%); z-index: -1; }
+.login-visual-texto { padding: 32px; }
+.login-eyebrow { display: block; font-size: 10px; font-weight: bold; letter-spacing: .16em; color: #f8dcae; }
+.login-visual-texto p { font-family: Georgia, serif; font-size: clamp(29px, 4vw, 42px); line-height: 1.1; margin: 12px 0 8px; }
+.login-visual-texto > span:last-child { font-size: 14px; }
+.login-layout .login-panel { max-width: none; width: 100%; margin: 0; padding: clamp(24px, 4vw, 48px); border: 0; border-radius: 0; box-shadow: none; align-self: center; }
+.login-logo { display: block; margin-bottom: 22px; }
+.login-panel .muted { margin: 0 0 26px; }
+.login-panel .form-actions .btn { width: 100%; min-height: 46px; }
+@media (max-width: 760px) {
+  .login-layout { grid-template-columns: 1fr; margin: 12px auto; min-height: auto; }
+  .login-visual { min-height: 210px; }
+  .login-visual-texto { padding: 22px; }
+  .login-foto { object-position: center 56%; }
+  .login-logo { width: 48px; height: 48px; margin-bottom: 15px; }
+  .barra-interior nav { flex-basis: 100%; }
+  .sesion { margin-left: 0; }
+}
