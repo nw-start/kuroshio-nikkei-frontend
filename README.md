@@ -27,7 +27,9 @@ La API debe estar disponible en `http://localhost:8080/api`. Mantener el backend
 
 ## Instalación
 
-En otra terminal de PowerShell:
+Si se utiliza el ZIP del proyecto, abrir otra terminal de PowerShell en `nikkei-reservas/frontend-angular` (la carpeta que contiene `package.json`) y ejecutar `npm ci`. No es necesario clonar otro repositorio.
+
+Como alternativa, para obtener el código desde GitHub:
 
 ```powershell
 git clone https://github.com/nw-start/kuroshio-nikkei-frontend.git
@@ -80,7 +82,14 @@ npm test -- --watch=false
 
 Las cinco pruebas automatizadas verifican el inicio de sesión, el perfil, el registro administrativo, las operaciones CRUD, la consulta de horarios y el manejo de respuestas HTTP 401. Utilizan respuestas HTTP simuladas y no requieren iniciar el backend ni MySQL.
 
-Para probar la integración real, iniciar sesión desde el navegador, registrar y editar una mesa de prueba, recargar la página y comprobar que los cambios se conservan. Finalmente, eliminar el registro de prueba.
+Para comprobar la integración real con Spring Boot y MySQL, realizar las siguientes verificaciones desde Angular con datos de demostración:
+
+- Iniciar sesión con credenciales correctas y comprobar el rechazo de campos inválidos y credenciales incorrectas.
+- Registrar, listar, editar y eliminar registros de prueba en los módulos de mesas, platos y reservas, respetando sus reglas de negocio y dependencias. Crear primero los registros necesarios y eliminar primero las reservas de prueba antes de eliminar las mesas o los platos asociados.
+- Recargar la página y consultar los datos en MySQL Workbench para comprobar que las operaciones se conservan, incluida la eliminación.
+- Comprobar que los horarios se listan correctamente.
+
+Estas verificaciones complementan las pruebas automatizadas; no se dan por ejecutadas por el solo hecho de estar documentadas.
 
 ## Compilación
 
